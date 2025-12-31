@@ -1,0 +1,15 @@
+{
+  "name": "azd-maxxing",
+  "version": "0.1.0",
+  "description": "Comprehensive Azure Developer CLI assistant with debugging, templates, and adaptive guidance",
+  "author": {
+    "name": "maxx-azd"
+  },
+  "keywords": [
+    "azure",
+    "azd",
+    "devops",
+    "deployment",
+    "infrastructure"
+  ]
+}

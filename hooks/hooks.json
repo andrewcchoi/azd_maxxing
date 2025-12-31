@@ -1,0 +1,17 @@
+{
+  "description": "azd-maxxing plugin hooks for automatic project detection",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/detect-azd-project.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
