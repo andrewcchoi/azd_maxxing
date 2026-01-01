@@ -7,7 +7,7 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 - [Internal Documentation](#internal-documentation)
 - [Documentation](#documentation)
 - [Template Repositories](#template-repositories)
-- [Tools & Installation](#tools--installation)
+- [Tools & Installation](#tools-installation)
 - [Learning Resources](#learning-resources)
 - [GitHub Resources](#github-resources)
 - [Reference](#reference)

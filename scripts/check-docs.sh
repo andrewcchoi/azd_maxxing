@@ -47,27 +47,32 @@ EOF
 # Run a check and track results
 run_check() {
     local name="$1"
-    local command="$2"
+    shift
 
     echo -e "${BLUE}▶ Running: $name${NC}"
-    ((CHECKS_RUN++))
+    CHECKS_RUN=$((CHECKS_RUN + 1))
 
-    if eval "$command"; then
+    # Run command and capture exit code
+    set +e
+    "$@"
+    local exit_code=$?
+    set -e
+
+    if [[ $exit_code -eq 0 ]]; then
         echo -e "${GREEN}✓ $name passed${NC}"
-        ((CHECKS_PASSED++))
+        CHECKS_PASSED=$((CHECKS_PASSED + 1))
         echo ""
-        return 0
     else
         echo -e "${RED}✗ $name failed${NC}"
-        ((CHECKS_FAILED++))
+        CHECKS_FAILED=$((CHECKS_FAILED + 1))
         echo ""
-        return 1
     fi
+    return 0
 }
 
 # Main
 main() {
-    local check_dir=""
+    local check_dir_option=""
     local skip_links="false"
     local skip_toc="false"
     local skip_diagrams="false"
@@ -80,7 +85,7 @@ main() {
                 usage
                 ;;
             -d|--directory)
-                check_dir="-d $2"
+                check_dir_option="-d $2"
                 shift 2
                 ;;
             --skip-links)
@@ -114,31 +119,46 @@ main() {
 
     # 1. Link check
     if [[ "$skip_links" == "false" ]]; then
+        echo -e "${BLUE}▶ Running: Link validation${NC}"
+        CHECKS_RUN=$((CHECKS_RUN + 1))
+
         if [[ "$full_links" == "true" ]]; then
-            run_check "Link validation (full)" \
-                "$SCRIPT_DIR/check-links.sh $check_dir"
+            if "$SCRIPT_DIR/check-links.sh" $check_dir_option; then
+                echo -e "${GREEN}✓ Link validation passed${NC}"
+                CHECKS_PASSED=$((CHECKS_PASSED + 1))
+            else
+                echo -e "${RED}✗ Link validation failed${NC}"
+                CHECKS_FAILED=$((CHECKS_FAILED + 1))
+            fi
         else
-            run_check "Link validation (internal only)" \
-                "$SCRIPT_DIR/check-links.sh --internal-only $check_dir"
+            if "$SCRIPT_DIR/check-links.sh" --internal-only $check_dir_option; then
+                echo -e "${GREEN}✓ Link validation passed${NC}"
+                CHECKS_PASSED=$((CHECKS_PASSED + 1))
+            else
+                echo -e "${RED}✗ Link validation failed${NC}"
+                CHECKS_FAILED=$((CHECKS_FAILED + 1))
+            fi
         fi
+        echo ""
     fi
 
     # 2. ToC sync check
     if [[ "$skip_toc" == "false" ]]; then
         run_check "ToC sync check" \
-            "$SCRIPT_DIR/check-toc.sh $check_dir"
+            "$SCRIPT_DIR/check-toc.sh" $check_dir_option
     fi
 
     # 3. Diagram sync check
     if [[ "$skip_diagrams" == "false" ]]; then
         run_check "Diagram sync check" \
-            "$SCRIPT_DIR/check-diagrams.sh $check_dir"
+            "$SCRIPT_DIR/check-diagrams.sh" $check_dir_option
     fi
 
     # 4. Markdown lint (optional - only if installed)
     if command -v markdownlint &> /dev/null; then
-        run_check "Markdown lint" \
-            "cd $(dirname $SCRIPT_DIR) && markdownlint '**/*.md' --config .markdownlint.json"
+        local lint_dir=$(dirname "$SCRIPT_DIR")
+        (cd "$lint_dir" && run_check "Markdown lint" \
+            markdownlint '**/*.md' --config .markdownlint.json)
     else
         echo -e "${YELLOW}⊘ Markdown lint: skipped (markdownlint not installed)${NC}"
         echo "  Install: npm install -g markdownlint-cli"

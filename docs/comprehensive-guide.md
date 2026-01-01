@@ -5,7 +5,7 @@ Complete technical reference for Azure Developer CLI (azd) covering all features
 ## Table of Contents
 
 - [Overview](#overview)
-- [Installation & Setup](#installation--setup)
+- [Installation & Setup](#installation-setup)
 - [Core Concepts](#core-concepts)
 - [Configuration Reference](#configuration-reference)
 - [Commands Reference](#commands-reference)
@@ -13,7 +13,7 @@ Complete technical reference for Azure Developer CLI (azd) covering all features
 - [Templates](#templates)
 - [Deployment Targets](#deployment-targets)
 - [Advanced Topics](#advanced-topics)
-- [Debugging & Troubleshooting](#debugging--troubleshooting)
+- [Debugging & Troubleshooting](#debugging-troubleshooting)
 - [Resources](#resources)
 
 ---

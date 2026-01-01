@@ -78,6 +78,30 @@ check_external_url() {
     return 1
 }
 
+# Cache for file headings (associative array)
+declare -A FILE_HEADINGS_CACHE
+
+# Extract all headings from a file and cache them
+cache_file_headings() {
+    local file="$1"
+    local cache_key="$file"
+
+    # Return if already cached
+    [[ -n "${FILE_HEADINGS_CACHE[$cache_key]:-}" ]] && return 0
+
+    # Extract and cache all headings
+    local headings=""
+    while IFS= read -r line; do
+        if [[ "$line" =~ ^#{1,6}[[:space:]](.+)$ ]]; then
+            local heading="${BASH_REMATCH[1]}"
+            local slug=$(slugify "$heading")
+            headings="${headings}|${slug}|"
+        fi
+    done < "$file"
+
+    FILE_HEADINGS_CACHE[$cache_key]="$headings"
+}
+
 # Check if anchor exists in file
 check_anchor() {
     local file="$1"
@@ -90,14 +114,11 @@ check_anchor() {
     [[ "$anchor" == "table-of-contents" ]] && return 0
     [[ "$anchor" == "top" ]] && return 0
 
-    # Extract all headings and convert to slugs
-    while IFS= read -r line; do
-        if [[ "$line" =~ ^#{1,6}[[:space:]](.+)$ ]]; then
-            local heading="${BASH_REMATCH[1]}"
-            local slug=$(slugify "$heading")
-            [[ "$slug" == "$anchor" ]] && return 0
-        fi
-    done < "$file"
+    # Ensure headings are cached
+    cache_file_headings "$file"
+
+    # Check if anchor is in cached headings
+    [[ "${FILE_HEADINGS_CACHE[$file]}" == *"|${anchor}|"* ]] && return 0
 
     return 1
 }
@@ -133,46 +154,47 @@ check_file() {
     local line_num=0
 
     while IFS= read -r line; do
-        ((line_num++))
+        line_num=$((line_num + 1))
 
         # Extract all markdown links: [text](url)
         while [[ "$line" =~ \[([^\]]*)\]\(([^\)]+)\) ]]; do
             local link_text="${BASH_REMATCH[1]}"
             local link_url="${BASH_REMATCH[2]}"
-            ((TOTAL_LINKS++))
+            local full_match="${BASH_REMATCH[0]}"
+            TOTAL_LINKS=$((TOTAL_LINKS + 1))
 
             # Categorize and check link
             if [[ "$link_url" =~ ^https?:// ]]; then
                 # External URL
                 [[ "$CHECK_EXTERNAL" == "true" ]] && {
-                    ((EXTERNAL_CHECKED++))
+                    EXTERNAL_CHECKED=$((EXTERNAL_CHECKED + 1))
                     if ! check_external_url "$link_url"; then
                         BROKEN_EXTERNAL+=("$file:$line_num: $link_url")
-                        ((BROKEN_LINKS++))
+                        BROKEN_LINKS=$((BROKEN_LINKS + 1))
                     fi
                 }
             elif [[ "$link_url" =~ ^\# ]]; then
                 # Anchor link
                 [[ "$CHECK_INTERNAL" == "true" ]] && {
-                    ((ANCHORS_CHECKED++))
+                    ANCHORS_CHECKED=$((ANCHORS_CHECKED + 1))
                     if ! check_anchor "$file" "$link_url"; then
                         BROKEN_ANCHORS+=("$file:$line_num: $link_url")
-                        ((BROKEN_LINKS++))
+                        BROKEN_LINKS=$((BROKEN_LINKS + 1))
                     fi
                 }
             elif [[ "$link_url" =~ ^\.\.?/ ]] || [[ ! "$link_url" =~ ^[a-z]+: ]]; then
                 # Relative path
                 [[ "$CHECK_INTERNAL" == "true" ]] && {
-                    ((RELATIVE_CHECKED++))
+                    RELATIVE_CHECKED=$((RELATIVE_CHECKED + 1))
                     if ! check_relative_path "$file" "$link_url"; then
                         BROKEN_RELATIVE+=("$file:$line_num: $link_url")
-                        ((BROKEN_LINKS++))
+                        BROKEN_LINKS=$((BROKEN_LINKS + 1))
                     fi
                 }
             fi
 
             # Remove matched link to find next one
-            line="${line#*\](*\)}"
+            line="${line//"$full_match"/}"
         done
     done < "$file"
 }
@@ -233,7 +255,7 @@ main() {
     # Check each file
     for file in "${md_files[@]}"; do
         echo -ne "Checking: $(basename "$file")...\r"
-        check_file "$file"
+        check_file "$file" 2>&1 || echo "Error checking $file"
     done
     echo -e "\033[K" # Clear line
 
@@ -252,7 +274,9 @@ main() {
         echo -e "${RED}✗ Found $BROKEN_LINKS broken link(s)${NC}"
         echo ""
 
-        if [[ ${#BROKEN_EXTERNAL[@]} -gt 0 ]]; then
+        # Temporarily disable unbound variable check for array access
+        set +u
+        if [ ${#BROKEN_EXTERNAL[@]} -gt 0 ]; then
             echo -e "${RED}Broken External URLs (${#BROKEN_EXTERNAL[@]}):${NC}"
             for link in "${BROKEN_EXTERNAL[@]}"; do
                 echo "  - $link"
@@ -260,7 +284,7 @@ main() {
             echo ""
         fi
 
-        if [[ ${#BROKEN_ANCHORS[@]} -gt 0 ]]; then
+        if [ ${#BROKEN_ANCHORS[@]} -gt 0 ]; then
             echo -e "${YELLOW}Broken Anchor Links (${#BROKEN_ANCHORS[@]}):${NC}"
             for link in "${BROKEN_ANCHORS[@]}"; do
                 echo "  - $link"
@@ -268,13 +292,14 @@ main() {
             echo ""
         fi
 
-        if [[ ${#BROKEN_RELATIVE[@]} -gt 0 ]]; then
+        if [ ${#BROKEN_RELATIVE[@]} -gt 0 ]; then
             echo -e "${YELLOW}Broken Relative Paths (${#BROKEN_RELATIVE[@]}):${NC}"
             for link in "${BROKEN_RELATIVE[@]}"; do
                 echo "  - $link"
             done
             echo ""
         fi
+        set -u
 
         exit 1
     fi

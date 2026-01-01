@@ -76,7 +76,7 @@ find_links() {
     while IFS= read -r -d '' file; do
         local line_num=0
         while IFS= read -r line; do
-            ((line_num++))
+            line_num=$((line_num + 1))
             if [[ "$line" =~ \[([^\]]*)\]\(([^\)]+)\) ]]; then
                 local link_text="${BASH_REMATCH[1]}"
                 local link_url="${BASH_REMATCH[2]}"
@@ -86,7 +86,7 @@ find_links() {
                     echo "  Text: $link_text"
                     echo "  URL:  $link_url"
                     echo ""
-                    ((found++))
+                    found=$((found + 1))
                 fi
             fi
         done < "$file"
@@ -127,7 +127,7 @@ replace_links() {
 
         # Process file line by line
         while IFS= read -r line || [[ -n "$line" ]]; do
-            ((line_num++))
+            line_num=$((line_num + 1))
             local new_line="$line"
 
             # Replace in markdown links
@@ -138,8 +138,8 @@ replace_links() {
                         echo "  Line $line_num:"
                         echo -e "    ${RED}- $line${NC}"
                         echo -e "    ${GREEN}+ $new_line${NC}"
-                        ((changes++))
-                        ((total_replacements++))
+                        changes=$((changes + 1))
+                        total_replacements=$((total_replacements + 1))
                     fi
                 fi
             fi
@@ -148,7 +148,7 @@ replace_links() {
         done < "$file"
 
         if [[ $changes -gt 0 ]]; then
-            ((modified++))
+            modified=$((modified + 1))
             if [[ "$preview" != "true" ]]; then
                 # Create backup if requested
                 if [[ "$backup" == "true" ]]; then
@@ -197,7 +197,7 @@ batch_replace() {
 
     local line_num=0
     while IFS=, read -r old_text new_text; do
-        ((line_num++))
+        line_num=$((line_num + 1))
 
         # Skip comments and empty lines
         [[ "$old_text" =~ ^#.*$ ]] && continue

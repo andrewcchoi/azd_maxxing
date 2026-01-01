@@ -5,25 +5,29 @@ A comprehensive guide to deploying applications to Azure using the Azure Develop
 ## Table of Contents
 
 ### Part 1: Introduction
+
 - [What is azd?](#what-is-azd)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 
 ### Part 2: Your First Deployment
+
 - [Step 1: Authenticate](#step-1-authenticate)
-- [Step 2: Initialize from Template](#step-2-initialize-from-template)
-- [Step 3: Deploy with azd up](#step-3-deploy-with-azd-up)
-- [Step 4: Explore Your Deployment](#step-4-explore-your-deployment)
+- [Step 2: Initialize from Template](#step-2-initialize)
+- [Step 3: Deploy with azd up](#step-3-deploy)
+- [Step 4: Explore Your Deployment](#step-4-explore)
 - [Step 5: Clean Up](#step-5-clean-up)
 
 ### Part 3: Understanding the Project Structure
-- [azure.yaml - Project Configuration](#azureyaml---project-configuration)
-- [infra/ - Infrastructure as Code](#infra---infrastructure-as-code)
-- [.azure/ - Environment State](#azure---environment-state)
-- [src/ - Application Code](#src---application-code)
+
+- [azure.yaml - Project Configuration](#azureyaml-project-configuration)
+- [infra/ - Infrastructure as Code](#infra-infrastructure-as-code)
+- [.azure/ - Environment State](#azure-environment-state)
+- [src/ - Application Code](#src-application-code)
 
 ### Part 4: Language-Specific Guides
-- [Overview & Language Comparison](#language-overview--comparison)
+
+- [Overview & Language Comparison](#language-overview-comparison)
 - [Node.js Guide](#nodejs-guide)
 - [Python Guide](#python-guide)
 - [.NET Guide](#net-guide)
@@ -31,18 +35,21 @@ A comprehensive guide to deploying applications to Azure using the Azure Develop
 - [Container-Based Guide](#container-based-guide)
 
 ### Part 5: Common Workflows
-- [Make Code Changes → Deploy](#make-code-changes--deploy)
-- [Update Infrastructure → Provision](#update-infrastructure--provision)
+
+- [Make Code Changes → Deploy](#make-code-changes-deploy)
+- [Update Infrastructure → Provision](#update-infrastructure-provision)
 - [Switch Environments](#switch-environments)
 - [Set Environment Variables](#set-environment-variables)
 - [Monitor Your Application](#monitor-your-application)
 - [Delete Resources](#delete-resources)
 
 ### Part 6: Next Steps & Resources
+
 - [Continue Learning](#continue-learning)
 - [Common Next Questions](#common-next-questions)
 - [Troubleshooting](#troubleshooting)
 - [Summary](#summary)
+- [Resources](#resources)
 
 ---
 
@@ -55,12 +62,14 @@ The **Azure Developer CLI (azd)** is a developer-centric command-line tool that 
 ### Key Benefits
 
 **For Beginners:**
+
 - Get from code to cloud in minutes with a single command
 - No need to learn complex Azure portal navigation
 - Pre-built templates demonstrate best practices
 - Consistent deployment experience across projects
 
 **For Teams:**
+
 - Standardized project structure and deployment workflows
 - Infrastructure as Code (Bicep or Terraform) included
 - Easy environment management (dev, staging, production)
@@ -68,13 +77,13 @@ The **Azure Developer CLI (azd)** is a developer-centric command-line tool that 
 
 ### How azd Differs from Azure CLI
 
-| Feature | Azure CLI (`az`) | Azure Developer CLI (`azd`) |
-|---------|------------------|------------------------------|
-| **Purpose** | Manage individual Azure resources | Deploy entire applications |
-| **Scope** | Resource-level operations | Application + infrastructure together |
-| **Workflow** | Imperative commands | Declarative templates |
-| **Level** | Low-level resource management | High-level application deployment |
-| **Use Case** | Administrative tasks, scripting | Application development lifecycle |
+| Feature      | Azure CLI (`az`)                  | Azure Developer CLI (`azd`)           |
+| ------------ | --------------------------------- | ------------------------------------- |
+| **Purpose**  | Manage individual Azure resources | Deploy entire applications            |
+| **Scope**    | Resource-level operations         | Application + infrastructure together |
+| **Workflow** | Imperative commands               | Declarative templates                 |
+| **Level**    | Low-level resource management     | High-level application deployment     |
+| **Use Case** | Administrative tasks, scripting   | Application development lifecycle     |
 
 Think of it this way: Azure CLI (`az`) is like having direct access to Azure's API—you control every detail. Azure Developer CLI (`azd`) is like using a smart assistant that knows how to deploy your entire application following best practices.
 
@@ -87,6 +96,7 @@ Before you begin, ensure you have:
 ### 1. Azure Account
 
 You need an active Azure subscription. If you don't have one:
+
 - [Create a free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account)
 - Free tier includes $200 credit for 30 days
 - Many services have always-free tiers
@@ -94,9 +104,11 @@ You need an active Azure subscription. If you don't have one:
 ### 2. Development Tools
 
 Basic requirement for azd itself:
+
 - **Azure Developer CLI (azd)** - See [Installation](#installation) section below
 
 Language-specific requirements depend on your chosen template. See [Part 4: Language-Specific Guides](#part-4-language-specific-guides) for detailed prerequisites:
+
 - **[Node.js](#nodejs-guide)** - Node.js 18 LTS or later
 - **[Python](#python-guide)** - Python 3.8+ and uv (recommended)
 - **[.NET](#net-guide)** - .NET 6.0 SDK or later
@@ -115,16 +127,19 @@ Language-specific requirements depend on your chosen template. See [Part 4: Lang
 ### Windows
 
 **Option 1: PowerShell (Recommended)**
+
 ```powershell
 powershell -ex AllSigned -c "Invoke-RestMethod 'https://aka.ms/install-azd.ps1' | Invoke-Expression"
 ```
 
 **Option 2: winget**
+
 ```powershell
 winget install microsoft.azd
 ```
 
 **Option 3: Chocolatey**
+
 ```powershell
 choco install azd
 ```
@@ -132,11 +147,13 @@ choco install azd
 ### macOS
 
 **Option 1: Homebrew (Recommended)**
+
 ```bash
 brew tap azure/azd && brew install azd
 ```
 
 **Option 2: Install Script**
+
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
@@ -144,6 +161,7 @@ curl -fsSL https://aka.ms/install-azd.sh | bash
 ### Linux
 
 **Install Script**
+
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
@@ -159,6 +177,7 @@ azd version
 ```
 
 You should see output like:
+
 ```
 azd version 1.x.x (commit xxxxxx)
 ```
@@ -240,6 +259,7 @@ services:
 ```
 
 **What this defines:**
+
 - **Project name:** Used for naming Azure resources
 - **Services:** The deployable components
   - **web:** Frontend React application
@@ -266,7 +286,9 @@ infra/
 ```
 
 **Key concepts:**
+
 - **Bicep:** Azure's domain-specific language for infrastructure
+
   - Declarative: you specify what you want, not how to create it
   - Type-safe: catches errors before deployment
   - Azure-native: deeply integrated with Azure
@@ -284,6 +306,7 @@ infra/
   ```
 
 **When infrastructure changes:**
+
 ```bash
 azd provision  # Update infrastructure only (faster than `azd up`)
 ```
@@ -301,6 +324,7 @@ The `.azure/` directory stores environment-specific configuration:
 ```
 
 **What's in .env:**
+
 ```bash
 AZURE_ENV_NAME="dev"
 AZURE_LOCATION="eastus2"
@@ -314,6 +338,7 @@ COSMOS_ENDPOINT="https://cosmos-xxxxx.documents.azure.com"
 ```
 
 **Important:**
+
 - `.azure/` is in `.gitignore` by default
 - Contains sensitive information and state
 - Each environment (dev, staging, prod) has its own directory
@@ -335,6 +360,7 @@ src/
 ```
 
 **How it deploys:**
+
 1. azd builds your application (runs `npm install`, `npm build`, etc.)
 2. Creates deployment package
 3. Uploads to Azure App Service
@@ -359,17 +385,18 @@ Azure Developer CLI (azd) supports multiple programming languages and deployment
 
 ### Choosing the Right Language
 
-| Language | Best For | Learning Curve | Ecosystem |
-|----------|----------|----------------|-----------|
-| **Node.js** | Full-stack web, real-time apps, APIs | Low-Medium | npm, Express, React |
-| **Python** | Data science, ML, web apps, APIs | Low | pip/uv, Django, FastAPI, Flask |
-| **.NET** | Enterprise apps, Windows services, APIs | Medium | NuGet, ASP.NET Core, Blazor |
-| **Java** | Enterprise systems, Android, microservices | Medium-High | Maven/Gradle, Spring Boot |
-| **Containers** | Polyglot apps, microservices, complex deps | Medium | Docker, Kubernetes |
+| Language       | Best For                                   | Learning Curve | Ecosystem                      |
+| -------------- | ------------------------------------------ | -------------- | ------------------------------ |
+| **Node.js**    | Full-stack web, real-time apps, APIs       | Low-Medium     | npm, Express, React            |
+| **Python**     | Data science, ML, web apps, APIs           | Low            | pip/uv, Django, FastAPI, Flask |
+| **.NET**       | Enterprise apps, Windows services, APIs    | Medium         | NuGet, ASP.NET Core, Blazor    |
+| **Java**       | Enterprise systems, Android, microservices | Medium-High    | Maven/Gradle, Spring Boot      |
+| **Containers** | Polyglot apps, microservices, complex deps | Medium         | Docker, Kubernetes             |
 
 ### Common Patterns Across Languages
 
 All azd projects share:
+
 - **azure.yaml** - Project configuration
 - **infra/** - Infrastructure as Code (Bicep or Terraform)
 - **.azure/** - Environment state (local, not in git)
@@ -435,6 +462,7 @@ azd up
 ```
 
 **What you get:**
+
 - React frontend (App Service)
 - Express.js API backend (App Service)
 - Azure Cosmos DB for MongoDB
@@ -516,6 +544,7 @@ azd deploy
 ```
 
 **Advantages:**
+
 - Simple configuration
 - Automatic scaling
 - Integrated monitoring
@@ -530,6 +559,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Custom runtime
 - Better for microservices
 - Auto-scaling based on load
@@ -542,6 +572,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Advanced orchestration
 - Multi-container apps
 - Custom networking
@@ -576,7 +607,7 @@ const apiUrl = process.env.API_URL;
 
 // With validation
 if (!process.env.COSMOS_CONNECTION_STRING) {
-  throw new Error('COSMOS_CONNECTION_STRING is required');
+  throw new Error("COSMOS_CONNECTION_STRING is required");
 }
 ```
 
@@ -645,7 +676,7 @@ npm cache clean --force
 # Ensure Node version in pipeline
 - uses: actions/setup-node@v3
   with:
-    node-version: '18'
+    node-version: "18"
 ```
 
 [↑ Back to Top](#table-of-contents)
@@ -698,6 +729,7 @@ python3 --version
 #### Install uv (Recommended)
 
 **Why uv?**
+
 - 10-100x faster than pip
 - Better dependency resolution
 - Built-in virtual environment management
@@ -813,6 +845,7 @@ psycopg2-binary==2.9.0
 #### Django: Full-Featured Web Framework
 
 **Best for:**
+
 - Complex web applications
 - Admin interfaces
 - ORM with migrations
@@ -837,6 +870,7 @@ DATABASES = {
 #### FastAPI: Modern Async API Framework
 
 **Best for:**
+
 - RESTful APIs
 - High performance
 - Async operations
@@ -866,6 +900,7 @@ async def create_item(item: Item):
 #### Flask: Lightweight Microframework
 
 **Best for:**
+
 - Small applications
 - APIs
 - Microservices
@@ -898,6 +933,7 @@ azd up
 ```
 
 **Advantages:**
+
 - No Docker required
 - Automatic scaling
 - Easy configuration
@@ -911,6 +947,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Custom runtime
 - Better isolation
 - Advanced scaling
@@ -1036,6 +1073,7 @@ uv sync --upgrade
 ```
 
 **Benefits:**
+
 - Faster than pip
 - Resolves dependencies efficiently
 - Creates lockfile automatically
@@ -1164,12 +1202,14 @@ dotnet --version
 ### Visual Studio vs VS Code
 
 **Visual Studio (Windows/Mac):**
+
 - Full IDE with debugging
 - Built-in Azure integration
 - Better for large projects
 - Heavier resource usage
 
 **VS Code:**
+
 - Lightweight
 - Cross-platform
 - Extensible
@@ -1268,6 +1308,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Native .NET runtime
 - Easy configuration
 - Integrated with Visual Studio
@@ -1280,6 +1321,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Serverless functions
 - Global CDN
 - Cost-effective for variable traffic
@@ -1578,6 +1620,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Native Java runtime
 - Tomcat included
 - Easy configuration
@@ -1590,6 +1633,7 @@ azd up
 ```
 
 **Advantages:**
+
 - Custom JVM settings
 - Better resource control
 - Advanced scaling
@@ -1753,7 +1797,7 @@ docker --version
 
 ```yaml
 # docker-compose.yml
-version: '3.8'
+version: "3.8"
 
 services:
   api:
@@ -1787,6 +1831,7 @@ volumes:
 ### When to Use Containers
 
 **Use containers when:**
+
 - Need custom runtime or dependencies
 - Building microservices architecture
 - Want consistent dev/prod environments
@@ -1795,6 +1840,7 @@ volumes:
 - Need precise version control
 
 **Use native deployment when:**
+
 - Simple single-service app
 - No custom dependencies
 - Want simplest deployment
@@ -1803,12 +1849,14 @@ volumes:
 ### Container App Templates
 
 **Container Apps (`-aca` suffix):**
+
 - Serverless container hosting
 - Event-driven scaling
 - KEDA integration
 - Good for microservices
 
 **AKS (`-aks` suffix):**
+
 - Full Kubernetes orchestration
 - Advanced networking
 - Complex multi-container apps
@@ -1918,6 +1966,7 @@ azd up
 ```
 
 **Features:**
+
 - Automatic HTTPS
 - Auto-scaling (0 to N)
 - Managed identity support
@@ -1958,6 +2007,7 @@ azd up
 ```
 
 **Features:**
+
 - Full Kubernetes control
 - Custom networking
 - Advanced orchestration
@@ -1982,16 +2032,16 @@ spec:
         app: api
     spec:
       containers:
-      - name: api
-        image: ${CONTAINER_REGISTRY}/api:latest
-        ports:
-        - containerPort: 3000
-        env:
-        - name: MONGODB_URI
-          valueFrom:
-            secretKeyRef:
-              name: db-secret
-              key: connection-string
+        - name: api
+          image: ${CONTAINER_REGISTRY}/api:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: connection-string
 ```
 
 #### Container Instances
@@ -2109,6 +2159,7 @@ docker ps -a
 ```
 
 **Common issues:**
+
 - Wrong port exposed
 - Missing environment variables
 - Incorrect entrypoint/command
@@ -2134,11 +2185,13 @@ azd deploy
 ```
 
 **Why faster than `azd up`?**
+
 - Skips infrastructure provisioning (already exists)
 - Only rebuilds and redeploys changed code
 - Typical deploy time: 2-3 minutes vs 5-10 minutes
 
 **Deploy a specific service:**
+
 ```bash
 azd deploy web   # Deploy only the web frontend
 azd deploy api   # Deploy only the API backend
@@ -2156,12 +2209,14 @@ azd provision
 ```
 
 **Common infrastructure changes:**
+
 - Add a new Azure service (Redis cache, Storage account)
 - Change SKU/tier (scale up or down)
 - Update networking configuration
 - Add environment variables
 
 **Preview changes first:**
+
 ```bash
 azd provision --preview  # Shows what will change without applying
 ```
@@ -2171,20 +2226,24 @@ azd provision --preview  # Shows what will change without applying
 **Scenario:** You have dev, staging, and production environments.
 
 **Create new environment:**
+
 ```bash
 azd env new staging
 ```
 
 You'll be prompted for:
+
 - Azure subscription (can be same or different)
 - Azure location (region)
 
 **List environments:**
+
 ```bash
 azd env list
 ```
 
 Output:
+
 ```
 dev (current)
 staging
@@ -2192,6 +2251,7 @@ prod
 ```
 
 **Switch environment:**
+
 ```bash
 azd env select staging
 ```
@@ -2199,11 +2259,13 @@ azd env select staging
 Now all `azd` commands operate on the staging environment.
 
 **Deploy to staging:**
+
 ```bash
 azd up  # Provisions and deploys to staging
 ```
 
 **Typical workflow:**
+
 ```bash
 # Develop and test in dev
 azd env select dev
@@ -2229,11 +2291,13 @@ azd env set API_KEY secret123
 ```
 
 **View all variables:**
+
 ```bash
 azd env get-values
 ```
 
 **These variables are:**
+
 - Available as environment variables in your application
 - Stored in `.azure/<env>/.env`
 - Environment-specific (dev can have different values than prod)
@@ -2241,6 +2305,7 @@ azd env get-values
 **Use in application code:**
 
 See language-specific sections for details:
+
 - [Node.js Environment Variables](#environment-variables-in-nodejs)
 - [Python Environment Variables](#environment-variables-in-python)
 - [.NET Environment Variables](#configuration-patterns)
@@ -2249,22 +2314,26 @@ See language-specific sections for details:
 ## Monitor Your Application
 
 **View service endpoints:**
+
 ```bash
 azd show
 ```
 
 **Open monitoring dashboard:**
+
 ```bash
 azd monitor
 ```
 
 Opens Application Insights with:
+
 - Request rates and response times
 - Failure rates
 - Dependencies
 - Live metrics
 
 **View logs:**
+
 ```bash
 azd monitor --logs
 ```
@@ -2272,19 +2341,23 @@ azd monitor --logs
 ## Delete Resources
 
 **Remove all Azure resources:**
+
 ```bash
 azd down
 ```
 
 **What gets deleted:**
+
 - All Azure resources (App Services, databases, etc.)
 - Resource Group (if empty)
 
 **What remains:**
+
 - Local project files
 - `.azure/` configuration (can redeploy later)
 
 **Force delete without confirmation:**
+
 ```bash
 azd down --force
 ```
@@ -2296,6 +2369,7 @@ azd down --force
 # Part 6: Next Steps & Resources
 
 Congratulations! You've successfully:
+
 - ✅ Installed azd
 - ✅ Deployed your first application to Azure
 - ✅ Understood the project structure
@@ -2307,6 +2381,7 @@ Congratulations! You've successfully:
 **1. Explore More Templates**
 
 Browse the **[Template Repository](template-repository.md)** for detailed information on 30+ templates:
+
 - Node.js, Python (Django/FastAPI/Flask), .NET, Java
 - Template selection guide by language, database, hosting
 - Quick start commands and customization tips
@@ -2316,6 +2391,7 @@ Or browse the online [template gallery](https://azure.github.io/awesome-azd/).
 **2. Troubleshooting Help**
 
 If you encounter issues, see the **[Troubleshooting Guide](troubleshooting.md)**:
+
 - Installation, authentication, and deployment errors
 - Debug mode and diagnostic commands
 - Links to GitHub Discussions and official support
@@ -2323,6 +2399,7 @@ If you encounter issues, see the **[Troubleshooting Guide](troubleshooting.md)**
 **3. Read the Comprehensive Guide**
 
 For deeper understanding, see **[Comprehensive Guide](comprehensive-guide.md)**:
+
 - Complete azure.yaml schema reference
 - All azd commands explained
 - Advanced topics (CI/CD, custom templates)
@@ -2331,12 +2408,14 @@ For deeper understanding, see **[Comprehensive Guide](comprehensive-guide.md)**:
 **4. Create Your Own Template**
 
 Start with a starter template:
+
 ```bash
 azd init --template azd-starter-bicep  # Bicep template
 azd init --template azd-starter-terraform  # Terraform template
 ```
 
 Or convert your existing application:
+
 - Follow the [Make Your Project azd-Compatible](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible) guide
 
 **5. Join the Community**
@@ -2348,21 +2427,25 @@ Or convert your existing application:
 ## Common Next Questions
 
 **Q: How much does this cost?**
+
 - Depends on services and tiers used
 - Most templates use low-cost development tiers
 - Free tier available for many services
 - Use `azd down` when not in use to avoid charges
 
 **Q: Can I use my existing Azure resources?**
+
 - Yes, but requires custom template development
 - See [Import existing resources](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
 
 **Q: Can I customize the infrastructure?**
+
 - Yes, edit Bicep/Terraform files in `infra/`
 - Full control over Azure resources
 - See comprehensive guide for Bicep/Terraform details
 
 **Q: How do I deploy from CI/CD?**
+
 - azd works in GitHub Actions and Azure DevOps
 - Use service principal authentication
 - See [CI/CD integration guide](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-pipeline)
@@ -2374,38 +2457,46 @@ Or convert your existing application:
 ### Common Issues
 
 **"azd: command not found"**
+
 - Installation didn't complete or shell not restarted
 - Solution: Restart terminal or run install script again
 
 **"not logged in, run azd auth login"**
+
 - Authentication expired or not completed
 - Solution: `azd auth login`
 
 **"subscription not found"**
+
 - Subscription ID incorrect or no access
 - Solution: `az account list` to find correct subscription
 - Set with: `azd env set AZURE_SUBSCRIPTION_ID <id>`
 
 **Deployment fails with quota errors**
+
 - Subscription limits reached
 - Solution: Try different Azure region or request quota increase
 
 **Template initialization fails**
+
 - Network issues or GitHub rate limits
 - Solution: Try again or use `--template <github-url>` with full path
 
 ### Get Help
 
 **Check debug output:**
+
 ```bash
 azd up --debug  # Shows detailed execution logs
 ```
 
 **Search documentation:**
+
 - [Troubleshooting Guide](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 - [FAQ](https://learn.microsoft.com/azure/developer/azure-developer-cli/faq)
 
 **Ask the community:**
+
 - [GitHub Issues](https://github.com/Azure/azure-dev/issues)
 - [GitHub Discussions](https://github.com/Azure/azure-dev/discussions)
 
@@ -2414,6 +2505,7 @@ azd up --debug  # Shows detailed execution logs
 ## Summary
 
 You've learned how to:
+
 - Install and authenticate azd
 - Deploy applications to Azure in minutes
 - Understand azd project structure
@@ -2422,6 +2514,7 @@ You've learned how to:
 - Manage multiple environments
 
 **Remember the key commands:**
+
 ```bash
 azd auth login   # Authenticate
 azd init         # Initialize project
@@ -2445,11 +2538,13 @@ azd down         # Delete resources
 ### Language-Specific
 
 - **Node.js:**
+
   - [Node.js Download](https://nodejs.org/)
   - [npm Documentation](https://docs.npmjs.com/)
   - [Express.js](https://expressjs.com/)
 
 - **Python:**
+
   - [Python Download](https://www.python.org/downloads/)
   - [uv Documentation](https://docs.astral.sh/uv/)
   - [FastAPI](https://fastapi.tiangolo.com/)
@@ -2458,11 +2553,13 @@ azd down         # Delete resources
   - [Python azd Templates Overview](https://learn.microsoft.com/azure/developer/python/overview-azd-templates)
 
 - **.NET:**
+
   - [.NET Download](https://dotnet.microsoft.com/download)
   - [ASP.NET Core Documentation](https://docs.microsoft.com/aspnet/core)
   - [Entity Framework Core](https://docs.microsoft.com/ef/core/)
 
 - **Java:**
+
   - [OpenJDK 17](https://learn.microsoft.com/java/openjdk/download#openjdk-17)
   - [Spring Boot](https://spring.io/projects/spring-boot)
   - [Maven](https://maven.apache.org/)
@@ -2480,4 +2577,4 @@ azd down         # Delete resources
 
 ---
 
-*This guide is part of the azd-maxxing Claude Code plugin. For more azd resources, see [azd-links.md](../azd-links.md).*
+_This guide is part of the azd-maxxing Claude Code plugin. For more azd resources, see [azd-links.md](../azd-links.md)._

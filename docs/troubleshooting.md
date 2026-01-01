@@ -12,9 +12,9 @@ Comprehensive troubleshooting guide for Azure Developer CLI (azd) with solutions
 - [Configuration Issues](#configuration-issues)
 - [Hook Failures](#hook-failures)
 - [Environment Variable Issues](#environment-variable-issues)
-- [Network & Connectivity](#network--connectivity)
+- [Network & Connectivity](#network-connectivity)
 - [CI/CD Pipeline Issues](#cicd-pipeline-issues)
-- [Debug Mode & Diagnostics](#debug-mode--diagnostics)
+- [Debug Mode & Diagnostics](#debug-mode-diagnostics)
 - [Getting Help](#getting-help)
 - [Sources](#sources)
 

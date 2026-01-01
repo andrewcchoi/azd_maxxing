@@ -62,7 +62,7 @@ extract_toc_links() {
 
     local line_num=0
     while IFS= read -r line; do
-        ((line_num++))
+        line_num=$((line_num + 1))
 
         # Detect ToC start
         if [[ "$line" =~ ^##[[:space:]]*Table[[:space:]]of[[:space:]]Contents ]]; then
@@ -94,7 +94,7 @@ extract_headings() {
 
     local line_num=0
     while IFS= read -r line; do
-        ((line_num++))
+        line_num=$((line_num + 1))
 
         # Match ## headings (but not # single or ### deeper ones for main ToC)
         if [[ "$line" =~ ^##[[:space:]](.+)$ ]]; then
@@ -129,7 +129,7 @@ check_file() {
         return 0
     fi
 
-    ((TOTAL_FILES++))
+    TOTAL_FILES=$((TOTAL_FILES + 1))
 
     # Extract ToC links and headings
     extract_toc_links "$file"
@@ -140,7 +140,7 @@ check_file() {
     for toc_link in "${!TOC_LINKS[@]}"; do
         if [[ -z "${HEADINGS[$toc_link]:-}" ]]; then
             orphaned_toc+=("$toc_link")
-            ((issues++))
+            issues=$((issues + 1))
         fi
     done
 
@@ -149,15 +149,15 @@ check_file() {
     for heading_slug in "${!HEADINGS[@]}"; do
         if [[ -z "${TOC_LINKS[$heading_slug]:-}" ]]; then
             missing_from_toc+=("$heading_slug:${HEADING_LINES[$heading_slug]}")
-            ((issues++))
+            issues=$((issues + 1))
         fi
     done
 
     # Report results
     if [[ $issues -gt 0 ]]; then
         echo -e "${YELLOW}$file:${NC}"
-        ((FILES_WITH_ISSUES++))
-        ((TOTAL_ISSUES += issues))
+        FILES_WITH_ISSUES=$((FILES_WITH_ISSUES + 1))
+        TOTAL_ISSUES=$((TOTAL_ISSUES + issues))
 
         if [[ ${#orphaned_toc[@]} -gt 0 ]]; then
             echo -e "  ${RED}ToC links without matching headings:${NC}"
@@ -219,7 +219,7 @@ main() {
 
     # Check each file
     for file in "${md_files[@]}"; do
-        check_file "$file" "$verbose"
+        check_file "$file" "$verbose" || true
     done
 
     # Print summary

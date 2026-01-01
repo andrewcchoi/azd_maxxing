@@ -9,7 +9,7 @@ Complete reference of all azd commands with usage examples and descriptions.
 - [Deployment](#deployment)
 - [Environment Management](#environment-management)
 - [Service Management](#service-management)
-- [Monitoring & Information](#monitoring--information)
+- [Monitoring & Information](#monitoring-information)
 - [Configuration](#configuration)
 - [Troubleshooting](#troubleshooting)
 

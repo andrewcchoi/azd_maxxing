@@ -53,7 +53,7 @@ parse_tree_diagram() {
     local path_stack=()
 
     while IFS= read -r line && [[ $current_line -le $end_line ]]; do
-        ((current_line++))
+        current_line=$((current_line + 1))
 
         # Skip empty lines
         [[ -z "$line" ]] && continue
@@ -63,7 +63,7 @@ parse_tree_diagram() {
             # Calculate indent level
             local indent=0
             while [[ "${line:$indent:1}" == " " || "${line:$indent:1}" == "│" || "${line:$indent:1}" == " " ]]; do
-                ((indent++))
+                indent=$((indent + 1))
             done
 
             # Set base indent from first tree line
@@ -115,7 +115,7 @@ find_tree_diagrams() {
     local line_num=0
 
     while IFS= read -r line; do
-        ((line_num++))
+        line_num=$((line_num + 1))
 
         # Detect code block start/end
         if [[ "$line" =~ ^\`\`\` ]]; then
@@ -183,14 +183,18 @@ check_diagram() {
     local verbose="$4"
     local issues=0
 
-    declare -A DIAGRAM_PATHS
-    ((DIAGRAMS_FOUND++))
+    DIAGRAMS_FOUND=$((DIAGRAMS_FOUND + 1))
 
     # Parse diagram
     parse_tree_diagram "$file" "$start_line" "$end_line"
 
-    # Skip if no paths found
-    [[ ${#DIAGRAM_PATHS[@]} -eq 0 ]] && return 0
+    # Skip if no paths found (disable set -u for array check)
+    set +u
+    if [[ ${#DIAGRAM_PATHS[@]} -eq 0 ]]; then
+        set -u
+        return 0
+    fi
+    set -u
 
     # Determine base directory
     local diagram_content=$(sed -n "${start_line},${end_line}p" "$file")
@@ -201,15 +205,15 @@ check_diagram() {
     for path in "${!DIAGRAM_PATHS[@]}"; do
         if ! check_path_exists "$base_dir" "$path"; then
             missing_paths+=("$path")
-            ((issues++))
+            issues=$((issues + 1))
         fi
     done
 
     # Report results
     if [[ $issues -gt 0 ]]; then
         echo -e "${YELLOW}$file (lines $start_line-$end_line):${NC}"
-        ((DIAGRAMS_WITH_ISSUES++))
-        ((TOTAL_ISSUES += issues))
+        DIAGRAMS_WITH_ISSUES=$((DIAGRAMS_WITH_ISSUES + 1))
+        TOTAL_ISSUES=$((TOTAL_ISSUES + issues))
 
         if [[ ${#missing_paths[@]} -gt 0 ]]; then
             echo -e "  ${RED}Paths in diagram that don't exist:${NC}"
@@ -237,7 +241,7 @@ check_file() {
     # Check each diagram
     for range in "${DIAGRAM_RANGES[@]}"; do
         IFS=':' read -r start end <<< "$range"
-        check_diagram "$file" "$start" "$end" "$verbose"
+        check_diagram "$file" "$start" "$end" "$verbose" || true
     done
 }
 
@@ -279,7 +283,7 @@ main() {
 
     # Check each file
     for file in "${md_files[@]}"; do
-        check_file "$file" "$verbose"
+        check_file "$file" "$verbose" || true
     done
 
     # Print summary
