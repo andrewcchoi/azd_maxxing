@@ -169,140 +169,48 @@ azd version 1.x.x (commit xxxxxx)
 
 # Part 2: Your First Deployment
 
-Let's deploy a simple Node.js + MongoDB application to Azure. This walkthrough takes about 10 minutes and will provision real Azure resources.
+Deploy a Node.js + MongoDB app to Azure in 5 commands:
 
 ## Step 1: Authenticate
-
-First, login to your Azure account:
 
 ```bash
 azd auth login
 ```
 
-**What happens:**
-- Your default browser opens with Azure login
-- Sign in with your Azure account credentials
-- Authorization completes automatically
-- You'll see "Logged in successfully" in your terminal
+Signs you into Azure via browser.
 
-**Troubleshooting:**
-- If the browser doesn't open, use: `azd auth login --use-device-code`
-- You'll get a code to enter at https://microsoft.com/devicelogin
-
-## Step 2: Initialize from Template
-
-Create a new directory and initialize from a template:
+## Step 2: Initialize
 
 ```bash
-# Create and enter a new directory
-mkdir my-first-azd-app
-cd my-first-azd-app
-
-# Initialize from the Node.js + MongoDB template
+mkdir my-app && cd my-app
 azd init --template todo-nodejs-mongo
 ```
 
-**What happens:**
-- azd downloads the template (takes 10-30 seconds)
-- You'll be prompted for an environment name (e.g., "dev", "test", "prod")
-  - Enter: `dev` (or any name you prefer)
-  - This creates isolated Azure resources for this environment
+Downloads template, prompts for environment name (enter `dev`).
 
-**What was created:**
-```
-my-first-azd-app/
-├── azure.yaml          # azd project configuration
-├── infra/              # Infrastructure as Code (Bicep files)
-│   ├── main.bicep     # Main infrastructure template
-│   └── ...
-├── src/                # Application source code
-│   ├── api/           # Backend API
-│   └── web/           # Frontend web app
-└── .azure/            # Environment state (don't commit to git)
-    └── dev/
-```
-
-## Step 3: Deploy with azd up
-
-Deploy the entire application with a single command:
+## Step 3: Deploy
 
 ```bash
 azd up
 ```
 
-**What happens (this takes 5-10 minutes):**
+Provisions Azure resources and deploys app (~5-10 min).
 
-1. **Package Build** (1 min)
-   - Application code is built
-   - Dependencies are installed
+## Step 4: Explore
 
-2. **Infrastructure Provisioning** (3-5 min)
-   - Azure resources are created:
-     - Resource Group
-     - App Service Plan
-     - App Service (for API)
-     - App Service (for Web)
-     - Azure Cosmos DB (MongoDB API)
-   - You'll see progress in real-time
-
-3. **Application Deployment** (2-3 min)
-   - Built application is deployed to App Service
-   - Environment variables are configured
-   - Database connection strings are set
-
-4. **Output**
-   ```
-   SUCCESS: Your application was deployed to Azure!
-
-   Endpoints:
-     Web App: https://web-xxxxx.azurewebsites.net
-     API: https://api-xxxxx.azurewebsites.net
-
-   You can view the resources created under the resource group rg-dev-xxxxx in Azure Portal:
-   https://portal.azure.com/#@/resource/subscriptions/xxx/resourceGroups/rg-dev-xxxxx
-   ```
-
-## Step 4: Explore Your Deployment
-
-**Open the web app:**
-- Click the Web App URL from the output
-- You should see a working To-Do application
-- Try adding, completing, and deleting tasks
-- The app is fully functional, backed by MongoDB
-
-**View Azure resources:**
-- Visit the Azure Portal link from the output
-- Explore the resources that were created:
-  - App Services running your code
-  - Cosmos DB database storing your data
-  - App Service Plans managing compute
-
-**Check deployment details:**
 ```bash
 azd show
 ```
 
-Output shows:
-- Service endpoints
-- Resource locations
-- Environment name
-- Subscription ID
+Displays service URLs. Click the Web App URL to see your running app.
 
 ## Step 5: Clean Up
-
-When you're done experimenting, delete all Azure resources:
 
 ```bash
 azd down
 ```
 
-**What happens:**
-- You'll be asked to confirm deletion
-- All Azure resources are removed
-- You're no longer billed for these resources
-- The local project files remain (you can deploy again later)
-
-**Important:** Deletion is permanent. Make sure you've saved any data you need.
+Deletes all Azure resources when you're done.
 
 [↑ Back to Top](#table-of-contents)
 
