@@ -10,6 +10,8 @@ version: 1.0.0
 
 This skill provides systematic troubleshooting guidance for Azure Developer CLI (azd) deployment failures, errors, and issues.
 
+**See also:** [Troubleshooting Guide](../../docs/troubleshooting.md) for comprehensive troubleshooting documentation with solutions, diagnostic commands, and source links.
+
 ## When This Skill Applies
 
 - User reports deployment, provisioning, or azd command failures

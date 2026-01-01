@@ -50,6 +50,27 @@ Comprehensive guides for working with Azure Developer CLI:
 - Common workflows (deploy, provision, environments)
 - Troubleshooting section
 
+**[Template Repository](docs/template-repository.md)**
+- Detailed catalog of 30+ azd templates across all languages
+- Node.js, Python (Django/FastAPI/Flask), .NET, Java templates
+- Template selection guide by language, database, and hosting platform
+- Quick start commands and customization tips for each template
+- Architecture diagrams and Azure services for each
+
+**[Language-Specific Guides](docs/language-guides.md)**
+- Comprehensive guides for Node.js, Python, .NET, Java, and Containers
+- Python guide focuses on uv for fast package management
+- Installation, deployment, and workflows for each language
+- Framework selection (Django vs FastAPI vs Flask for Python)
+- Troubleshooting language-specific issues
+
+**[Troubleshooting Guide](docs/troubleshooting.md)**
+- Comprehensive troubleshooting for all error categories
+- Installation, authentication, provisioning, and deployment issues
+- Debug mode and diagnostic commands
+- Solutions with source links to official documentation
+- GitHub Discussions and Issues guidance
+
 **[Comprehensive Guide](docs/comprehensive-guide.md)**
 - Complete technical reference for all azd features
 - Full azure.yaml schema with all configuration options
@@ -57,7 +78,6 @@ Comprehensive guides for working with Azure Developer CLI:
 - Infrastructure as Code (Bicep and Terraform integration)
 - All deployment targets (App Service, Container Apps, Functions, AKS, Static Web Apps)
 - Advanced topics (CI/CD, multi-environment workflows, hooks, extensibility)
-- Debugging and troubleshooting patterns
 
 **[Resource Links](azd-links.md)**
 - Curated collection of 200+ official documentation links

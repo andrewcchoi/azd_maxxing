@@ -10,6 +10,8 @@ version: 1.0.0
 
 This skill provides guidance for creating, validating, and working with azd templates, including azure.yaml configuration, infrastructure code structure, and template best practices.
 
+**See also:** [Template Repository](../../docs/template-repository.md) for a comprehensive catalog of 30+ official azd templates with detailed information, selection guides, and quick start commands.
+
 ## When This Skill Applies
 
 - Creating new azd templates from scratch

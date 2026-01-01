@@ -4,6 +4,7 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 
 ## Table of Contents
 
+- [Internal Documentation](#internal-documentation)
 - [Documentation](#documentation)
 - [Template Repositories](#template-repositories)
 - [Tools & Installation](#tools--installation)
@@ -11,6 +12,20 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 - [GitHub Resources](#github-resources)
 - [Reference](#reference)
 - [Microsoft Resources](#microsoft-resources)
+
+---
+
+## Internal Documentation
+
+Comprehensive guides created for the azd-maxxing plugin:
+
+- **[Getting Started Guide](docs/getting-started.md)** - Complete beginner tutorial with first deployment walkthrough
+- **[Template Repository](docs/template-repository.md)** - Detailed catalog of 30+ azd templates across all languages
+- **[Language-Specific Guides](docs/language-guides.md)** - Comprehensive guides for Node.js, Python (uv), .NET, Java, Containers
+- **[Troubleshooting Guide](docs/troubleshooting.md)** - Comprehensive troubleshooting for all error categories
+- **[Comprehensive Guide](docs/comprehensive-guide.md)** - Complete technical reference for all azd features
+
+[↑ Back to Top](#azure-developer-cli-resources)
 
 ---
 

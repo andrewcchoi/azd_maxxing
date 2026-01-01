@@ -587,28 +587,36 @@ Congratulations! You've successfully:
 
 **1. Explore More Templates**
 
-Browse the [template gallery](https://azure.github.io/awesome-azd/):
-- Different languages (Python, .NET, Java)
-- Different architectures (microservices, serverless)
-- Different Azure services (Container Apps, AKS, Functions)
+Browse the **[Template Repository](template-repository.md)** for detailed information on 30+ templates:
+- Node.js, Python (Django/FastAPI/Flask), .NET, Java
+- Template selection guide by language, database, hosting
+- Quick start commands and customization tips
 
-Try another template:
-```bash
-mkdir new-project && cd new-project
-azd init --template todo-python-mongo  # Python version
-azd init --template todo-csharp-sql    # .NET + SQL Database
-```
+Or browse the online [template gallery](https://azure.github.io/awesome-azd/).
 
-**2. Read the Comprehensive Guide**
+**2. Choose Your Language Guide**
 
-For deeper understanding, see [`comprehensive-guide.md`](./comprehensive-guide.md):
+See **[Language-Specific Guides](language-guides.md)** for detailed guidance:
+- Node.js, Python (with uv), .NET, Java, Containers
+- Installation, deployment, and workflows
+- Language-specific troubleshooting
+
+**3. Troubleshooting Help**
+
+If you encounter issues, see the **[Troubleshooting Guide](troubleshooting.md)**:
+- Installation, authentication, and deployment errors
+- Debug mode and diagnostic commands
+- Links to GitHub Discussions and official support
+
+**4. Read the Comprehensive Guide**
+
+For deeper understanding, see **[Comprehensive Guide](comprehensive-guide.md)**:
 - Complete azure.yaml schema reference
 - All azd commands explained
 - Advanced topics (CI/CD, custom templates)
 - Infrastructure as Code deep-dive
-- Debugging and troubleshooting
 
-**3. Create Your Own Template**
+**5. Create Your Own Template**
 
 Start with a starter template:
 ```bash
@@ -619,7 +627,7 @@ azd init --template azd-starter-terraform  # Terraform template
 Or convert your existing application:
 - Follow the [Make Your Project azd-Compatible](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible) guide
 
-**4. Join the Community**
+**6. Join the Community**
 
 - [GitHub Discussions](https://github.com/Azure/azure-dev/discussions) - Ask questions, share projects
 - [Awesome azd](https://azure.github.io/awesome-azd/) - Community templates
