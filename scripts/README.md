@@ -1,8 +1,47 @@
-# Documentation Link Validation Scripts
+# Documentation Maintenance Scripts
 
-Bash scripts to maintain link integrity across markdown documentation.
+Bash scripts for comprehensive documentation validation and maintenance.
+
+## Overview
+
+| Script | Purpose | Speed |
+|--------|---------|-------|
+| `check-docs.sh` | Run all checks (master script) | Fast |
+| `check-links.sh` | Validate links (external, anchor, relative) | Slow (with external) |
+| `check-toc.sh` | Verify ToC matches headings | Fast |
+| `check-diagrams.sh` | Verify directory trees match filesystem | Fast |
+| `update-links.sh` | Find and replace links | Fast |
 
 ## Scripts
+
+### check-docs.sh
+
+**Master script** that runs all documentation checks in sequence.
+
+**Usage:**
+
+```bash
+# Run all checks
+./scripts/check-docs.sh
+
+# Run with options
+./scripts/check-docs.sh --skip-links     # Skip link validation
+./scripts/check-docs.sh --full-links     # Include external URLs
+./scripts/check-docs.sh -d docs          # Check only docs/
+```
+
+**What it runs:**
+1. Link validation (internal only by default)
+2. ToC sync check
+3. Diagram sync check
+4. Markdown lint (if installed)
+
+**Output:**
+- Individual check results
+- Summary with pass/fail counts
+- Exit code: 0 = all pass, 1 = failures
+
+---
 
 ### check-links.sh
 
@@ -80,7 +119,80 @@ Run batch replacements:
 ./scripts/update-links.sh batch replacements.txt
 ```
 
+---
+
+### check-toc.sh
+
+Verify Table of Contents matches actual document headings.
+
+**Usage:**
+
+```bash
+# Check all markdown files
+./scripts/check-toc.sh
+
+# Check specific directory
+./scripts/check-toc.sh -d docs
+
+# Verbose output
+./scripts/check-toc.sh -v
+```
+
+**What it checks:**
+- ToC links that point to non-existent headings
+- Headings that exist but aren't in ToC
+- Uses GitHub-style slug generation for matching
+
+**Output:**
+- Files with ToC/heading mismatches
+- Specific issues with line numbers
+- Exit code: 0 = all match, 1 = issues found
+
+---
+
+### check-diagrams.sh
+
+Verify directory tree diagrams match actual filesystem.
+
+**Usage:**
+
+```bash
+# Check all markdown files
+./scripts/check-diagrams.sh
+
+# Check specific directory
+./scripts/check-diagrams.sh -d docs
+
+# Verbose output
+./scripts/check-diagrams.sh -v
+```
+
+**What it checks:**
+- ASCII tree diagrams (with `├──`, `└──`, `│` characters)
+- Paths in diagram that don't exist in filesystem
+- Detects outdated diagrams after file moves/deletions
+
+**Output:**
+- Diagrams with filesystem mismatches
+- Missing paths with locations
+- Exit code: 0 = all match, 1 = issues found
+
+---
+
 ## Common Workflows
+
+### Run all checks
+
+```bash
+# Fast check (internal links only, no external HTTP)
+./scripts/check-docs.sh
+
+# Full check including external URLs (slower)
+./scripts/check-docs.sh --full-links
+
+# Check specific directory only
+./scripts/check-docs.sh -d docs
+```
 
 ### Check for broken links before commit
 
@@ -121,24 +233,26 @@ EOF
 
 ## Performance
 
-**check-links.sh:**
-- Internal-only: ~5-10 seconds (fast)
-- With external URLs: ~5-10 minutes (223 HTTP requests)
-- Timeout per URL: 10 seconds (configurable with `-t`)
+| Script | Speed |
+|--------|-------|
+| `check-docs.sh` | 10-15 seconds (internal only) |
+| `check-links.sh` (internal) | 5-10 seconds |
+| `check-links.sh` (with external) | 5-10 minutes (223 HTTP requests) |
+| `check-toc.sh` | 2-3 seconds |
+| `check-diagrams.sh` | 2-3 seconds |
+| `update-links.sh` | 1-2 seconds |
 
-**update-links.sh:**
-- Find mode: ~1-2 seconds
-- Replace mode: ~1-2 seconds
+**Note:** External URL checking timeout: 10 seconds (configurable with `-t`)
 
 ## Exit Codes
 
-**check-links.sh:**
-- `0` - All links valid
-- `1` - Broken links found
-
-**update-links.sh:**
-- `0` - Success
-- `1` - Error (invalid arguments, file not found, etc.)
+| Script | Exit Code 0 | Exit Code 1 |
+|--------|-------------|-------------|
+| `check-docs.sh` | All checks passed | Any check failed |
+| `check-links.sh` | All links valid | Broken links found |
+| `check-toc.sh` | All ToCs match | Mismatches found |
+| `check-diagrams.sh` | All diagrams match | Mismatches found |
+| `update-links.sh` | Success | Error occurred |
 
 ## Link Statistics
 
@@ -173,3 +287,25 @@ Uses `curl` with:
 - Creates temporary files during updates
 - Optional `.bak` backup files
 - Preview mode shows diff without changes
+
+## Markdown Linting
+
+The project includes `.markdownlint.json` configuration for consistent markdown formatting.
+
+**Install markdownlint:**
+```bash
+npm install -g markdownlint-cli
+```
+
+**Run manually:**
+```bash
+markdownlint "**/*.md" --config .markdownlint.json
+```
+
+**Configuration highlights:**
+- Line length (MD013): Disabled - docs have long lines
+- Inline HTML (MD033): Allowed - needed for tables
+- First line heading (MD041): Disabled - allows frontmatter
+- Duplicate headings (MD024): Allowed in different sections
+
+**Note:** `check-docs.sh` automatically runs markdownlint if installed.
