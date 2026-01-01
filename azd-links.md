@@ -1,201 +1,213 @@
-# Links from Azure Developer CLI Documentation (Deep Scan)
+# Azure Developer CLI Resources
 
-https://go.microsoft.com/fwlink/p/?LinkID=2092881
-https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/overview.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/install-azd.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/azd-templates.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/make-azd-compatible.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/manage-environment-variables.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/use-terraform-for-azd.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/azd-extensibility.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/faq.yml
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/supported-languages-environments.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/remote-environments-support.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/start-with-existing-template.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/start-with-app-code.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/feature-versioning.md
-https://github.com/MicrosoftDocs/azure-dev-docs/blob/main/articles/azure-developer-cli/work-with-environments.md
-https://github.com/MicrosoftDocs/azure-dev-docs
-https://github.com/alexwolfmsft
-https://github.com/Saisang
-https://github.com/edburns
-https://github.com/dbradish-microsoft
-https://github.com/mairaw
-https://github.com/gkulin
-https://github.com/alexbuckgit
-https://github.com/hhunter-ms
-https://github.com/puicchan
-https://github.com/cmcclister
-https://github.com/timdeschryver
-https://github.com/TomArcherMsft
-https://github.com/ronaldbosma
-https://github.com/denrea
-https://github.com/prmerger-automator[bot]
-https://github.com/JeffreyCA
-https://github.com/kristenwomack
-https://github.com/wbreza
-https://github.com/Albertyang0
-https://github.com/SophCarp
-https://github.com/MoChilia
-https://github.com/v-regandowner
-https://github.com/jborsecnik
-https://github.com/hemarina
-https://github.com/ellismg
-https://github.com/liljack17
-https://github.com/annmariehitchcock
-https://github.com/ccbarragan
-https://github.com/learn-build-service-prod[bot]
-https://github.com/anthony-c-martin
-https://github.com/huypub
-https://github.com/hyoshioka0128
-https://github.com/weikanglim
-https://github.com/danieljurek
-https://learn.microsoft.com/answers/questions/
-https://github.com/Azure-Samples/hello-azd
-https://www.youtube.com/@MicrosoftDeveloper
-https://aka.ms/yourcaliforniaprivacychoices
-https://learn.microsoft.com/en-us/principles-for-ai-generated-content
-https://learn.microsoft.com/en-us/previous-versions/
-https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog
-https://learn.microsoft.com/en-us/contribute
-https://go.microsoft.com/fwlink/?LinkId=521839
-https://learn.microsoft.com/en-us/legal/termsofuse
-https://www.microsoft.com/legal/intellectualproperty/Trademarks/
-https://github.com/Azure/azure-dev/blob/main/cli/installer/README.md#advanced-installation-scenarios
-https://cli.github.com/
-https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install
-https://aka.ms/install-azd.ps1
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/feature-versioning
-https://github.com/Azure/azure-dev/releases
-https://code.visualstudio.com/docs/remote/containers
-https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn
-https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette
-https://aka.ms/azure-dev/docker-install
-https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers
-https://containers.dev/features
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/troubleshoot#create-a-github-issue-to-request-help
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/get-started
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/faq
-https://aka.ms/install-azd.sh
-https://aka.ms/uninstall-azd.sh
-https://github.com/azure-samples/todo-nodejs-mongo
-https://github.com/azure-samples/todo-python-mongo
-https://github.com/Azure-Samples/todo-csharp-cosmos-sql
-https://github.com/azure-samples/todo-java-mongo-aca
-https://azure.github.io/awesome-azd/
-https://nodejs.org/
-https://github.com/Azure-Samples/todo-nodejs-mongo/blob/main/README.md
-https://www.python.org/downloads/
-https://github.com/azure-samples/todo-python-mongo/blob/main/README.md
-https://dotnet.microsoft.com/download/dotnet/6.0
-https://github.com/Azure-Samples/todo-csharp-cosmos-sql/blob/main/README.md
-https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-17
-https://docs.docker.com/get-docker/
-https://github.com/Azure-Samples/todo-java-mongo-aca/blob/main/README.md
-https://portal.azure.com
-https://marketplace.visualstudio.com/items?itemName=ms-azuretools.azure-dev
-https://code.visualstudio.com/docs/remote/codespaces#_known-limitations-and-adaptations
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/debug
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/troubleshoot
-https://code.visualstudio.com/docs/devcontainers/create-dev-container
-https://github.com/azure-samples/todo-csharp-sql
-https://github.com/Azure-Samples/todo-csharp-sql-swa-func
-https://github.com/Azure-Samples/todo-java-mongo
-https://github.com/Azure-Samples/todo-java-mongo-aca
-https://github.com/azure-samples/todo-nodejs-mongo-terraform
-https://github.com/azure-samples/todo-nodejs-mongo-aca
-https://github.com/azure-samples/todo-nodejs-mongo-swa-func
-https://github.com/Azure-Samples/todo-nodejs-mongo-aks
-https://github.com/azure-samples/todo-python-mongo-terraform
-https://github.com/azure-samples/todo-python-mongo-aca
-https://github.com/azure-samples/todo-python-mongo-swa-func
-https://github.com/Azure-Samples/azd-starter-bicep
-https://github.com/Azure-Samples/azd-starter-terraform
-https://containers.dev
-https://learn.microsoft.com/en-us/training/modules/build-first-azd-template/
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/make-azd-compatible
-https://learn.microsoft.com/en-us/azure/app-service/
-https://learn.microsoft.com/en-us/learn/modules/intro-to-azure-cosmos-db-core-api/
-https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
-https://learn.microsoft.com/en-us/azure/static-web-apps/
-https://learn.microsoft.com/en-us/azure/azure-functions/
-https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/mongodb-introduction
-https://learn.microsoft.com/en-us/azure/container-apps/overview
-https://learn.microsoft.com/en-us/azure/aks/
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/start-with-existing-template
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/start-with-app-code
-https://learn.microsoft.com/en-us/training/paths/azure-developer-cli
-https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep
-https://learn.microsoft.com/en-us/azure/developer/terraform/overview
-https://learn.microsoft.com/en-us/azure/developer/terraform/comparing-terraform-and-bicep?tabs=comparing-bicep-terraform-integration-features
-https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure
-https://learn.microsoft.com/en-us/cli/azure/install-azure-cli
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates#start-with-an-existing-template
-https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/azure_cli
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-schema#terraform-as-iac-provider-sample
-https://github.com/Azure-Samples/todo-nodejs-mongo-terraform
-https://github.com/Azure-Samples/todo-python-mongo-terraform
-https://www.terraform.io/language/state
-https://learn.microsoft.com/en-us/azure/developer/terraform/store-state-in-azure-storage
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-extensibility
-https://github.com/Azure/azure-dev/discussions
-https://github.com/Azure/azure-dev
-https://learn.microsoft.com/en-us/azure/cloud-shell/troubleshooting#you-cant-run-the-docker-daemon
-https://learn.microsoft.com/en-us/azure/cloud-shell/limitations#usage-limits
-https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/common-deployment-errors
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/faq#what-is-an-environment-name
-https://learn.microsoft.com/en-us/azure/azure-monitor/app/live-stream#get-started
-https://github.com/Azure/azure-dev/issues/new/choose
-https://github.com/Azure/azure-dev/issues
-https://github.com/Azure/azure-dev/wiki
-https://github.com/Azure/azure-dev/blob/main/cli/azd/CONTRIBUTING.md
-https://code.visualstudio.com/docs/devcontainers/containers
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/overview
-https://learn.microsoft.com/en-us/cli/azure/what-is-azure-cli
-https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-modes
-https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-secret
-https://docs.github.com/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/debug?pivots=ide-vs-code
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/debug?pivots=ide-vs
-https://visualstudio.microsoft.com/vs/preview/
-https://github.com/features/codespaces
-https://github.com/Azure/azure-dev/blob/main/cli/azd/docs/feature-stages.md
-https://github.com/Azure-Samples/msdocs-python-flask-webapp-quickstart
-https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep
-https://buildpacks.io/
-https://learn.microsoft.com/principles-for-ai-generated-content
-https://github.com/Azure-Samples/azd-starter-bicep/blob/main/.devcontainer/devcontainer.json
-https://github.com/Azure-Samples/azd-starter-bicep/blob/main
-https://learn.microsoft.com/contribute
-https://learn.microsoft.com/training/paths/azure-developer-cli
-https://aka.ms/azure.yaml.json
-https://github.com/Azure-Samples/todo-nodejs-mongo/blob/main/azure.yaml
-https://github.com/Azure-Samples/todo-nodejs-mongo
-https://aka.ms/azd-may-2023
-https://github.com/Azure/azure-dev/blob/main/cli/azd/docs/alpha-features.md
-https://learn.microsoft.com/en-us/azure-developer-cli/manage-environment-variables
-https://learn.microsoft.com/en-us/azure-developer-cli/azd-extensibility
-https://docusaurus.io/docs/docusaurus.config.js/#baseUrl
-https://aka.ms/azd
-https://learn.microsoft.com/azure/architecture/browse/
-https://github.com/Azure/awesome-azd
-https://azure.github.io/awesome-azd/docs/contribute
-https://github.com/topics/azd-templates
-https://learn.microsoft.com/azure/developer/azure-developer-cli/reference
-https://privacy.microsoft.com/privacystatement
-https://docusaurus.io
-https://microsoft.com
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/supported-languages-environments
-https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-developer-cli
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/remote-environments-support
-https://www.youtube.com/watch?v=VTk-FhJyo7s
-https://www.youtube.com/watch?v=9z3PiHSCcYs
-https://www.youtube.com/watch?v=_MNndbEPvYQ&list=PLq8oMtzrBmrhdtmthuGO9pOHRUqD-BmWh&index=1
-https://www.youtube.com/watch?v=uhFXxHnhJts
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/work-with-environments
-https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-schema
+Curated collection of Azure Developer CLI documentation, templates, tools, and learning resources.
+
+---
+
+## Documentation
+
+### Getting Started
+- [Azure Developer CLI Overview](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/overview)
+- [Install Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd)
+- [Get Started Guide](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/get-started)
+- [Supported Languages & Environments](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/supported-languages-environments)
+- [Start with Existing Template](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/start-with-existing-template)
+- [Start with App Code](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/start-with-app-code)
+- [FAQ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/faq)
+
+### Templates & Configuration
+- [azd Templates Overview](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates)
+- [Make Your Project azd-Compatible](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/make-azd-compatible)
+- [azure.yaml Schema](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-schema)
+- [azure.yaml JSON Schema](https://aka.ms/azure.yaml.json)
+
+### Infrastructure as Code
+- [Use Terraform for azd](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/use-terraform-for-azd)
+- [Terraform as IaC Provider Sample](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-schema#terraform-as-iac-provider-sample)
+- [Terraform Overview for Azure](https://learn.microsoft.com/en-us/azure/developer/terraform/overview)
+- [Terraform vs Bicep Comparison](https://learn.microsoft.com/en-us/azure/developer/terraform/comparing-terraform-and-bicep?tabs=comparing-bicep-terraform-integration-features)
+- [Terraform Quickstart](https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure)
+- [Terraform State in Azure Storage](https://learn.microsoft.com/en-us/azure/developer/terraform/store-state-in-azure-storage)
+- [Bicep Overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep)
+- [Install Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install)
+- [Azure Resource Manager Template Deployment Modes](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-modes)
+
+### Environments & Variables
+- [Work with Environments](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/work-with-environments)
+- [Manage Environment Variables](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables)
+
+### Debugging & Troubleshooting
+- [Debug with VS Code](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/debug?pivots=ide-vs-code)
+- [Debug with Visual Studio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/debug?pivots=ide-vs)
+- [Troubleshooting Guide](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/troubleshoot)
+- [Common Azure Deployment Errors](https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/common-deployment-errors)
+- [Cloud Shell Troubleshooting](https://learn.microsoft.com/en-us/azure/cloud-shell/troubleshooting#you-cant-run-the-docker-daemon)
+
+### Extensibility
+- [azd Extensibility](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-extensibility)
+- [Feature Versioning](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/feature-versioning)
+- [Remote Environments Support](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/remote-environments-support)
+
+### Azure Services
+- [Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/)
+- [Azure Cosmos DB Core API](https://learn.microsoft.com/en-us/learn/modules/intro-to-azure-cosmos-db-core-api/)
+- [Azure Cosmos DB MongoDB API](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/mongodb-introduction)
+- [Azure SQL Database](https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview)
+- [Azure Static Web Apps](https://learn.microsoft.com/en-us/azure/static-web-apps/)
+- [Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/)
+- [Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/overview)
+- [Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/)
+- [Azure Monitor Live Stream](https://learn.microsoft.com/en-us/azure/azure-monitor/app/live-stream#get-started)
+
+### Reference
+- [azd CLI Reference](https://learn.microsoft.com/azure/developer/azure-developer-cli/reference)
+- [Azure CLI Overview](https://learn.microsoft.com/en-us/cli/azure/what-is-azure-cli)
+- [Install Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)
+
+---
+
+## Template Repositories
+
+### Node.js
+- [todo-nodejs-mongo](https://github.com/azure-samples/todo-nodejs-mongo) - Node.js + MongoDB (App Service)
+- [todo-nodejs-mongo-terraform](https://github.com/azure-samples/todo-nodejs-mongo-terraform) - Node.js + MongoDB (Terraform)
+- [todo-nodejs-mongo-aca](https://github.com/azure-samples/todo-nodejs-mongo-aca) - Node.js + MongoDB (Container Apps)
+- [todo-nodejs-mongo-swa-func](https://github.com/azure-samples/todo-nodejs-mongo-swa-func) - Node.js + SWA + Functions
+- [todo-nodejs-mongo-aks](https://github.com/Azure-Samples/todo-nodejs-mongo-aks) - Node.js + MongoDB (AKS)
+
+### Python
+- [todo-python-mongo](https://github.com/azure-samples/todo-python-mongo) - Python + MongoDB (App Service)
+- [todo-python-mongo-terraform](https://github.com/azure-samples/todo-python-mongo-terraform) - Python + MongoDB (Terraform)
+- [todo-python-mongo-aca](https://github.com/azure-samples/todo-python-mongo-aca) - Python + MongoDB (Container Apps)
+- [todo-python-mongo-swa-func](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Python + SWA + Functions
+- [msdocs-python-flask-webapp-quickstart](https://github.com/Azure-Samples/msdocs-python-flask-webapp-quickstart) - Flask Web App
+
+### .NET / C#
+- [todo-csharp-cosmos-sql](https://github.com/Azure-Samples/todo-csharp-cosmos-sql) - ASP.NET Core + Cosmos DB SQL API
+- [todo-csharp-sql](https://github.com/azure-samples/todo-csharp-sql) - ASP.NET Core + SQL Database
+- [todo-csharp-sql-swa-func](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - ASP.NET + SWA + Functions
+
+### Java
+- [todo-java-mongo-aca](https://github.com/azure-samples/todo-java-mongo-aca) - Java + MongoDB (Container Apps)
+- [todo-java-mongo](https://github.com/Azure-Samples/todo-java-mongo) - Java + MongoDB (App Service)
+
+### Starter Templates
+- [hello-azd](https://github.com/Azure-Samples/hello-azd) - Minimal Hello World template
+- [azd-starter-bicep](https://github.com/Azure-Samples/azd-starter-bicep) - Bicep starter template
+- [azd-starter-terraform](https://github.com/Azure-Samples/azd-starter-terraform) - Terraform starter template
+
+---
+
+## Tools & Installation
+
+### Installation Scripts
+- [Linux/macOS Install Script](https://aka.ms/install-azd.sh)
+- [Windows Install Script (PowerShell)](https://aka.ms/install-azd.ps1)
+- [Uninstall Script](https://aka.ms/uninstall-azd.sh)
+- [Advanced Installation Scenarios](https://github.com/Azure/azure-dev/blob/main/cli/installer/README.md#advanced-installation-scenarios)
+
+### VS Code Extensions
+- [Azure Developer CLI Extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.azure-dev)
+- [Remote Containers Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+
+### Dev Containers
+- [VS Code Remote Containers](https://code.visualstudio.com/docs/remote/containers)
+- [Create Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
+- [Dev Containers Overview](https://code.visualstudio.com/docs/devcontainers/containers)
+- [Dev Container Features](https://containers.dev/features)
+- [containers.dev](https://containers.dev)
+- [Codespaces Known Limitations](https://code.visualstudio.com/docs/remote/codespaces#_known-limitations-and-adaptations)
+- [azd-starter-bicep devcontainer.json](https://github.com/Azure-Samples/azd-starter-bicep/blob/main/.devcontainer/devcontainer.json)
+
+### Other Tools
+- [Docker Installation](https://aka.ms/azure-dev/docker-install)
+- [Docker Get Started](https://docs.docker.com/get-docker/)
+- [GitHub CLI](https://cli.github.com/)
+- [Node.js](https://nodejs.org/)
+- [Python Downloads](https://www.python.org/downloads/)
+- [.NET 6.0 Download](https://dotnet.microsoft.com/download/dotnet/6.0)
+- [OpenJDK 17](https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-17)
+- [Buildpacks.io](https://buildpacks.io/)
+
+---
+
+## Learning Resources
+
+### Training Modules
+- [Introduction to Azure Developer CLI](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-developer-cli)
+- [Build Your First azd Template](https://learn.microsoft.com/en-us/training/modules/build-first-azd-template/)
+- [Azure Developer CLI Learning Path](https://learn.microsoft.com/training/paths/azure-developer-cli)
+
+### Videos
+- [Azure Developer CLI Introduction](https://www.youtube.com/watch?v=VTk-FhJyo7s)
+- [azd Overview Video](https://www.youtube.com/watch?v=9z3PiHSCcYs)
+- [azd Playlist](https://www.youtube.com/watch?v=_MNndbEPvYQ&list=PLq8oMtzrBmrhdtmthuGO9pOHRUqD-BmWh&index=1)
+- [azd Deep Dive](https://www.youtube.com/watch?v=uhFXxHnhJts)
+- [Microsoft Developer YouTube](https://www.youtube.com/@MicrosoftDeveloper)
+
+### Community
+- [Awesome azd](https://azure.github.io/awesome-azd/) - Community template gallery
+- [Awesome azd GitHub](https://github.com/Azure/awesome-azd)
+- [Contribute to Awesome azd](https://azure.github.io/awesome-azd/docs/contribute)
+- [azd Templates Topic on GitHub](https://github.com/topics/azd-templates)
+- [Microsoft Learn Blog](https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog)
+
+---
+
+## GitHub Resources
+
+### Core Repositories
+- [Azure/azure-dev](https://github.com/Azure/azure-dev) - Main azd CLI repository
+- [Azure-Samples GitHub](https://github.com/Azure-Samples) - Official sample templates
+- [azd Releases](https://github.com/Azure/azure-dev/releases)
+
+### Contributing
+- [Contributing Guide](https://github.com/Azure/azure-dev/blob/main/cli/azd/CONTRIBUTING.md)
+- [azd Wiki](https://github.com/Azure/azure-dev/wiki)
+- [Feature Stages](https://github.com/Azure/azure-dev/blob/main/cli/azd/docs/feature-stages.md)
+- [Alpha Features](https://github.com/Azure/azure-dev/blob/main/cli/azd/docs/alpha-features.md)
+
+### Issues & Discussions
+- [GitHub Discussions](https://github.com/Azure/azure-dev/discussions)
+- [Create GitHub Issue](https://github.com/Azure/azure-dev/issues/new/choose)
+- [Browse Issues](https://github.com/Azure/azure-dev/issues)
+
+---
+
+## Reference
+
+### Azure Architecture & Integration
+- [Azure Architecture Browse](https://learn.microsoft.com/azure/architecture/browse/)
+- [Azure Portal](https://portal.azure.com)
+- [Azure Free Account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
+- [Connect from Azure with Secret](https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-secret)
+- [GitHub OIDC Security Hardening](https://docs.github.com/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect)
+- [GitHub Codespaces](https://github.com/features/codespaces)
+
+### Terraform Registry
+- [Azure Provider for Terraform](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/azure_cli)
+- [Terraform State Documentation](https://www.terraform.io/language/state)
+
+### Azure Cloud Shell
+- [Cloud Shell Usage Limits](https://learn.microsoft.com/en-us/azure/cloud-shell/limitations#usage-limits)
+
+### Other
+- [Visual Studio Preview](https://visualstudio.microsoft.com/vs/preview/)
+- [azd May 2023 Release Notes](https://aka.ms/azd-may-2023)
+- [azd Overview (short link)](https://aka.ms/azd)
+
+---
+
+## Microsoft Resources
+
+### Documentation & Contribution
+- [Azure Dev Docs (GitHub)](https://github.com/MicrosoftDocs/azure-dev-docs)
+- [Microsoft Learn](https://learn.microsoft.com)
+- [Contribute to Microsoft Docs](https://learn.microsoft.com/en-us/contribute)
+- [Microsoft Answers Q&A](https://learn.microsoft.com/answers/questions/)
+
+### Legal & Privacy
+- [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement)
+- [Terms of Use](https://learn.microsoft.com/en-us/legal/termsofuse)
+- [Trademarks](https://www.microsoft.com/legal/intellectualproperty/Trademarks/)
+- [Principles for AI Generated Content](https://learn.microsoft.com/en-us/principles-for-ai-generated-content)
