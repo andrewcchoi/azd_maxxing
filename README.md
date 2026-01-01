@@ -175,24 +175,32 @@ Plugin:
 azd-maxxing/
 ├── .claude-plugin/
 │   └── plugin.json           # Plugin manifest
-├── commands/                  # Slash commands
-│   ├── azd.md               # Main router
-│   ├── azd-debug.md         # Debug command
-│   ├── azd-template.md      # Template command
-│   └── azd-init.md          # Init command
 ├── agents/                    # Autonomous agents
 │   ├── deployment-debugger.md
 │   ├── template-architect.md
 │   └── azd-guide.md
+├── commands/                  # Slash commands
+│   ├── azd.md
+│   ├── azd-debug.md
+│   ├── azd-template.md
+│   └── azd-init.md
+├── docs/                      # Documentation guides
+│   ├── getting-started.md
+│   ├── comprehensive-guide.md
+│   ├── troubleshooting.md
+│   └── template-repository.md
+├── hooks/                     # Lifecycle hooks
+│   ├── hooks.json
+│   └── detect-azd-project.sh
+├── scripts/                   # Utility scripts
+│   ├── check-links.sh
+│   └── update-links.sh
 ├── skills/                    # Context-loaded knowledge
 │   ├── azd-debugging/
 │   ├── azd-templates/
 │   ├── azd-fundamentals/
 │   └── azd-environments/
-├── hooks/                     # Lifecycle hooks
-│   ├── hooks.json
-│   └── detect-azd-project.sh
-└── README.md                  # This file
+└── README.md
 ```
 
 ## Adaptive Assistance
