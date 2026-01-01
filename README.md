@@ -43,10 +43,11 @@ Comprehensive Claude Code plugin for Azure Developer CLI (azd) assistance.
 Comprehensive guides for working with Azure Developer CLI:
 
 **[Getting Started Guide](docs/getting-started.md)**
-- Complete beginner tutorial
-- Step-by-step first deployment walkthrough
+- Complete beginner tutorial with step-by-step first deployment walkthrough
 - Installation for all platforms (Windows, macOS, Linux)
 - Understanding project structure (azure.yaml, infra/, .azure/)
+- Language-specific guides for Node.js, Python (with uv), .NET, Java, and Containers
+- Framework selection guidance (Django vs FastAPI vs Flask for Python)
 - Common workflows (deploy, provision, environments)
 - Troubleshooting section
 
@@ -56,13 +57,6 @@ Comprehensive guides for working with Azure Developer CLI:
 - Template selection guide by language, database, and hosting platform
 - Quick start commands and customization tips for each template
 - Architecture diagrams and Azure services for each
-
-**[Language-Specific Guides](docs/language-guides.md)**
-- Comprehensive guides for Node.js, Python, .NET, Java, and Containers
-- Python guide focuses on uv for fast package management
-- Installation, deployment, and workflows for each language
-- Framework selection (Django vs FastAPI vs Flask for Python)
-- Troubleshooting language-specific issues
 
 **[Troubleshooting Guide](docs/troubleshooting.md)**
 - Comprehensive troubleshooting for all error categories

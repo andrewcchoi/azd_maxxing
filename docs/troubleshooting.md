@@ -1048,9 +1048,8 @@ Based on [GitHub Discussions analysis](https://github.com/Azure/azure-dev/discus
 
 ### Related Documentation
 
-- [Getting Started Guide](getting-started.md) - First deployment walkthrough
+- [Getting Started Guide](getting-started.md) - First deployment walkthrough with language-specific guidance
 - [Template Repository](template-repository.md) - All azd templates
-- [Language Guides](language-guides.md) - Language-specific guidance
 - [Comprehensive Guide](comprehensive-guide.md) - Complete azd reference
 
 ---

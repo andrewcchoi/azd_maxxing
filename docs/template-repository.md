@@ -1053,8 +1053,7 @@ Start
 
 ### Related Documentation
 
-- [Getting Started Guide](getting-started.md) - Deploy your first template
-- [Language-Specific Guides](language-guides.md) - Detailed language guidance
+- [Getting Started Guide](getting-started.md) - Deploy your first template with language-specific guidance
 - [Comprehensive Guide](comprehensive-guide.md) - Complete azd reference
 - [Troubleshooting Guide](troubleshooting.md) - Common issues and solutions
 
