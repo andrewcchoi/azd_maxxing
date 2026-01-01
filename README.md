@@ -38,6 +38,33 @@ Comprehensive Claude Code plugin for Azure Developer CLI (azd) assistance.
 
 - **SessionStart** - Automatically detects azd projects and provides context
 
+## Documentation
+
+Comprehensive guides for working with Azure Developer CLI:
+
+**[Getting Started Guide](docs/getting-started.md)**
+- Complete beginner tutorial
+- Step-by-step first deployment walkthrough
+- Installation for all platforms (Windows, macOS, Linux)
+- Understanding project structure (azure.yaml, infra/, .azure/)
+- Common workflows (deploy, provision, environments)
+- Troubleshooting section
+
+**[Comprehensive Guide](docs/comprehensive-guide.md)**
+- Complete technical reference for all azd features
+- Full azure.yaml schema with all configuration options
+- Every azd command documented with examples
+- Infrastructure as Code (Bicep and Terraform integration)
+- All deployment targets (App Service, Container Apps, Functions, AKS, Static Web Apps)
+- Advanced topics (CI/CD, multi-environment workflows, hooks, extensibility)
+- Debugging and troubleshooting patterns
+
+**[Resource Links](azd-links.md)**
+- Curated collection of 200+ official documentation links
+- Organized by category: documentation, templates, tools, learning resources
+- Template repositories for all major languages
+- Community resources and contribution guides
+
 ## Installation
 
 ### Local Development
