@@ -2,6 +2,16 @@
 
 Curated collection of Azure Developer CLI documentation, templates, tools, and learning resources.
 
+## Table of Contents
+
+- [Documentation](#documentation)
+- [Template Repositories](#template-repositories)
+- [Tools & Installation](#tools--installation)
+- [Learning Resources](#learning-resources)
+- [GitHub Resources](#github-resources)
+- [Reference](#reference)
+- [Microsoft Resources](#microsoft-resources)
+
 ---
 
 ## Documentation
@@ -66,6 +76,8 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 
 ---
 
+[↑ Back to Top](#azure-developer-cli-resources)
+
 ## Template Repositories
 
 ### Node.js
@@ -97,6 +109,8 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 - [azd-starter-terraform](https://github.com/Azure-Samples/azd-starter-terraform) - Terraform starter template
 
 ---
+
+[↑ Back to Top](#azure-developer-cli-resources)
 
 ## Tools & Installation
 
@@ -131,6 +145,8 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 
 ---
 
+[↑ Back to Top](#azure-developer-cli-resources)
+
 ## Learning Resources
 
 ### Training Modules
@@ -154,6 +170,8 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 
 ---
 
+[↑ Back to Top](#azure-developer-cli-resources)
+
 ## GitHub Resources
 
 ### Core Repositories
@@ -173,6 +191,8 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 - [Browse Issues](https://github.com/Azure/azure-dev/issues)
 
 ---
+
+[↑ Back to Top](#azure-developer-cli-resources)
 
 ## Reference
 
@@ -197,6 +217,8 @@ Curated collection of Azure Developer CLI documentation, templates, tools, and l
 - [azd Overview (short link)](https://aka.ms/azd)
 
 ---
+
+[↑ Back to Top](#azure-developer-cli-resources)
 
 ## Microsoft Resources
 
