@@ -85,7 +85,7 @@ Comprehensive guides for working with Azure Developer CLI:
 
 1. Clone or place this repository in your workspace:
 ```bash
-cd /workspace/maxx_azd
+cd /workspace/azd-maxxing
 ```
 
 2. The plugin is ready to use from this directory.
@@ -94,10 +94,10 @@ cd /workspace/maxx_azd
 
 ```bash
 # Link to local plugins directory
-ln -s /workspace/maxx_azd ~/.claude/plugins/local/azd-maxxing
+ln -s /workspace/azd-maxxing ~/.claude/plugins/local/azd-maxxing
 
 # Or copy to plugins directory
-cp -r /workspace/maxx_azd ~/.claude/plugins/local/azd-maxxing
+cp -r /workspace/azd-maxxing ~/.claude/plugins/local/azd-maxxing
 ```
 
 Restart Claude Code to load the plugin.
@@ -300,7 +300,7 @@ azd-maxxing provides basic Bicep/Terraform awareness for debugging but defers to
 
 ```bash
 # Navigate to plugin directory
-cd /workspace/maxx_azd
+cd /workspace/azd-maxxing
 
 # Test commands
 /azd
